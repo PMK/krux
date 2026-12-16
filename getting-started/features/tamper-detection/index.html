@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../img/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.5">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -537,8 +537,6 @@
       
         
       
-        
-      
     
     
     
@@ -897,34 +895,6 @@
     
   
     From pre-built official release
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../installing/from-test-release/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    From pre-built test release
   
 
     
@@ -2114,9 +2084,34 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../templates/templates/" class="md-nav__link">
+    
+    
+      
         
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../templates/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2130,7 +2125,26 @@
   
   
 
-      </a>
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Templates
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2336,11 +2350,12 @@
 <p>Once configured, your <em>TC Code</em> will be required to run <em>TC Flash Hash</em>. You can run TC Flash Hash at any time by navigating to <strong>Tools -&gt; Flash Tools -&gt; TC Flash Hash</strong>. Alternatively, enable automatic checks on every boot by selecting <strong>Settings -&gt; Security -&gt; TC Flash Hash at Boot</strong>.</p>
 <p>When you enable the <em>TC Flash Hash at Boot</em> feature, the device will require you to enter your TC Code at each startup, ensuring routine integrity checks. This also prevents device usage unless the correct code is entered.</p>
 <p><em>TC Flash Hash</em> produces a unique visual and verbal signature (an image and two sets of words) that helps you instantly recognize unauthorized changes. See below for details on how it works and what to expect from its output.</p>
+<p><strong>Privacy warning</strong>: Right after the <em>TC Code</em> is set, Krux offers to fill the empty blocks of the flash memory with entropy captured from the camera. Camera frames are stored as they are captured, without scrambling, so that what gets written to the flash stays verifiable. As a consequence, anyone who later dumps the device's flash memory can reconstruct the captured images. Frame something well-lit, visually rich but harmless, such as fabric, a textured surface, gravel or foliage, and keep faces, documents, screens, seed backups, addresses and any recognizable feature of your home or surroundings out of the shot.</p>
 <h3 id="how-krux-tamper-detection-works">How Krux Tamper Detection Works<a class="headerlink" href="#how-krux-tamper-detection-works" title="Permanent link">&para;</a></h3>
 <h2 id="tamper-check-code-tc-code">Tamper Check Code (TC Code)<a class="headerlink" href="#tamper-check-code-tc-code" title="Permanent link">&para;</a></h2>
 <p>Before being stored in the device’s flash, the <em>TC Code</em> is hashed together with the K210 chip’s unique ID and stretched using PBKDF2. This ensures the <em>TC Code</em> is not retrievable via a flash dump and can only be brute-forced outside the device if the attacker also has access to the device’s unique ID (UID). By allowing letters, special characters, and running 100k iterations of PBKDF2, brute-forcing the <em>TC Code</em> from dumped data becomes more time-consuming and resource-intensive.</p>
 <h3 id="enhancing-tamper-detection">Enhancing Tamper Detection<a class="headerlink" href="#enhancing-tamper-detection" title="Permanent link">&para;</a></h3>
-<p>After setting the <em>TC Code</em>, you are prompted to fill empty flash memory blocks with random entropy from the camera. This process ensures that attackers cannot exploit unused memory space.</p>
+<p>Once the <em>TC Code</em> is stored, Krux briefly flashes a green <em>"Tamper check code set successfully"</em> confirmation. You are then prompted to fill empty flash memory blocks with random entropy from the camera. This process ensures that attackers cannot exploit unused memory space.</p>
 <h2 id="tamper-check-flash-hash-tc-flash-hash-a-tamper-detection-tool">Tamper Check Flash Hash (TC Flash Hash) - A Tamper Detection Tool<a class="headerlink" href="#tamper-check-flash-hash-tc-flash-hash-a-tamper-detection-tool" title="Permanent link">&para;</a></h2>
 <p>The <em>TC Flash Hash</em> tool enables you to verify if the device's internal flash memory content has been altered. This tool generates a unique image and two sets of two tamper detection words based on a hash of your <em>TC Code</em>, the device's UID, and its internal flash content. The flash memory is divided into two regions:</p>
 <ul>
@@ -2371,6 +2386,7 @@
 </ul>
 <h3 id="filling-empty-flash-memory-blocks">Filling Empty Flash Memory Blocks<a class="headerlink" href="#filling-empty-flash-memory-blocks" title="Permanent link">&para;</a></h3>
 <p>Use this to enhance tamper detection. Krux performs a memory sweep while capturing a live feed from the camera. Whenever an empty block is found in the flash memory, it uses the data from the image to fill these empty spaces when the entropy is good enough. It estimates the image's entropy by evaluating its color variance waiting until a minimum threshold is met.</p>
+<p>Because the captured frames are written to the flash unmodified, so that the stored content remains verifiable, avoid framing anything that could compromise your privacy. See the privacy warning in <a href="#setting-up-tamper-detection">Setting Up Tamper Detection</a>.</p>
 <p>A progress bar is shown below, when the highlighted color appears, it means that this flash memory space is not empty and Krux will move on to the next one to fill any empty spaces. When you run it a second time, nothing will change because all the memory will be filled. You will see the progress bar move quickly, showing only the highlighted color, and a still image will be displayed on the camera during the process.</p>
 <h3 id="ensuring-tamper-detection">Ensuring Tamper Detection<a class="headerlink" href="#ensuring-tamper-detection" title="Permanent link">&para;</a></h3>
 <p>The <em>TC Flash Hash</em> function securely hashes the combination of the <em>TC Code</em>, device's UID, and flash memory contents. The hash properties ensure that without knowing these three elements, an attacker will not be able to reproduce the <em>TC Flash Hash</em> results.</p>
